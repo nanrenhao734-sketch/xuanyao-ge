@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玄曜閣 · 玄隱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0F1421;
+    --panel: #1B2436;
+    --panel-2: #222D44;
+    --gilt: #C9A668;
+    --gilt-soft: rgba(201,166,104,0.35);
+    --moon: #E8E4D9;
+    --slate: #8089A0;
+    --cinnabar: #9A4A45;
+    --line: rgba(201,166,104,0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--moon);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--gilt);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(15,20,33,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+  .brand{
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    color: var(--gilt);
+  }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    color: var(--slate);
+  }
+  .nav-links a:hover{ color: var(--gilt); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 96px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .stars{
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.9;
+  }
+  .hero-inner{
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    color: var(--slate);
+    margin-bottom: 22px;
+  }
+  h1.title{
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    letter-spacing: 0.18em;
+    margin: 0 0 18px;
+    color: var(--moon);
+    text-shadow: 0 0 30px rgba(201,166,104,0.25);
+  }
+  .title .accent{ color: var(--gilt); }
+  .tagline{
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    color: var(--gilt);
+    letter-spacing: 0.25em;
+    margin: 0 0 8px;
+  }
+  .sub{
+    color: var(--slate);
+    font-size: 0.92rem;
+    max-width: 480px;
+    margin: 18px auto 0;
+  }
+
+  /* ---------- Divider ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    justify-content:center;
+    margin: 0 auto;
+    color: var(--gilt-soft);
+  }
+  .divider::before, .divider::after{
+    content:"";
+    height:1px;
+    width: 64px;
+    background: linear-gradient(90deg, transparent, var(--gilt-soft));
+  }
+  .divider::after{ background: linear-gradient(90deg, var(--gilt-soft), transparent); }
+
+  /* ---------- Articles ---------- */
+  section.articles{
+    padding: 70px 0 40px;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom: 48px;
+  }
+  .section-head h2{
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--moon);
+    margin: 0 0 10px;
+  }
+  .section-head p{
+    color: var(--slate);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .article-list{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border-top: 1px solid var(--line);
+  }
+  .article-card{
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 28px;
+    padding: 32px 4px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.25s ease;
+  }
+  .article-card:hover{ background: rgba(201,166,104,0.04); }
+  .article-date{
+    font-family: 'Noto Serif TC', serif;
+    color: var(--gilt);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    padding-top: 4px;
+  }
+  .article-date .year{
+    display:block;
+    color: var(--slate);
+    font-size: 0.72rem;
+    margin-top: 4px;
+  }
+  .article-card h3{
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 1.18rem;
+    margin: 0 0 10px;
+    color: var(--moon);
+  }
+  .article-card a.title-link{
+    transition: color 0.2s ease;
+  }
+  .article-card a.title-link:hover{ color: var(--gilt); }
+  .article-card p{
+    margin: 0 0 12px;
+    color: #B9BECB;
+    font-size: 0.92rem;
+  }
+  .read-more{
+    font-size: 0.8rem;
+    color: var(--gilt);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--gilt-soft);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 560px){
+    .article-card{ grid-template-columns: 1fr; gap: 8px; }
+    .article-date{ padding-top: 0; }
+  }
+
+  /* ---------- About ---------- */
+  section.about{
+    padding: 70px 0 90px;
+    border-top: 1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 120px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .seal{
+    width: 88px;
+    height: 88px;
+    border: 1.5px solid var(--gilt);
+    border-radius: 6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Noto Serif TC', serif;
+    color: var(--gilt);
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    background: rgba(201,166,104,0.05);
+  }
+  .about h2{
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+    color: var(--moon);
+  }
+  .about p{
+    color: #B9BECB;
+    font-size: 0.92rem;
+    margin: 0 0 12px;
+  }
+  @media (max-width: 560px){
+    .about-grid{ grid-template-columns: 1fr; }
+    .seal{ writing-mode: horizontal-tb; height: 56px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 32px 0 48px;
+    text-align: center;
+    color: var(--slate);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  footer .brand-mini{
+    color: var(--gilt);
+    font-family: 'Noto Serif TC', serif;
+    margin-bottom: 6px;
+    display:block;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">玄曜閣</div>
+    <nav class="nav-links">
+      <a href="#articles">文章</a>
+      <a href="#about">關於玄隱</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="stars" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- faint scattered stars -->
+    <g fill="#C9A668" opacity="0.55">
+      <circle cx="60" cy="60" r="1.4"/>
+      <circle cx="140" cy="110" r="1"/>
+      <circle cx="710" cy="50" r="1.4"/>
+      <circle cx="650" cy="130" r="1"/>
+      <circle cx="40" cy="300" r="1.2"/>
+      <circle cx="120" cy="360" r="1"/>
+      <circle cx="760" cy="300" r="1.4"/>
+      <circle cx="680" cy="370" r="1"/>
+      <circle cx="400" cy="30" r="1"/>
+      <circle cx="300" cy="380" r="1.2"/>
+      <circle cx="500" cy="390" r="1"/>
+    </g>
+    <!-- a personal asterism: a few connected points, like a destiny chart -->
+    <g stroke="#C9A668" stroke-width="0.8" opacity="0.4" fill="none">
+      <polyline points="220,150 300,90 400,140 480,95 560,160"/>
+    </g>
+    <g fill="#C9A668" opacity="0.85">
+      <circle cx="220" cy="150" r="2.2"/>
+      <circle cx="300" cy="90" r="2.2"/>
+      <circle cx="400" cy="140" r="2.6"/>
+      <circle cx="480" cy="95" r="2.2"/>
+      <circle cx="560" cy="160" r="2.2"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="eyebrow">命　理　・　觀　星　・　問　道</div>
+    <h1 class="title">玄<span class="accent">曜</span>閣</h1>
+    <p class="tagline">觀星案曜，以理問命</p>
+    <p class="sub">這裡記錄玄隱對八字、命理與人生課題的觀察與心得，<br>願每一篇文字，都能為你帶來一點清明。</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider" style="margin: 0 0 0;"></div></div>
+
+<section class="articles wrap" id="articles">
+  <div class="section-head">
+    <h2>近期文章</h2>
+    <p>RECENT WRITINGS</p>
+  </div>
+
+  <div class="article-list">
+
+    <article class="article-card">
+      <div class="article-date">六月廿二<span class="year">2026</span></div>
+      <div>
+        <h3><a class="title-link" href="#">日主強弱，決定你該順勢還是逆勢而為</a></h3>
+        <p>很多人問八字「好不好」，其實八字沒有絕對的好壞，只有「順」與「不順」。日主的強弱，決定了你這一生該往哪個方向使力，今天就從這個最基本的概念說起。</p>
+        <a class="read-more" href="#">閱讀全文 →</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div class="article-date">六月十五<span class="year">2026</span></div>
+      <div>
+        <h3><a class="title-link" href="#">十神入門：正官與七殺，差的不只是一個字</a></h3>
+        <p>正官與七殺都代表「管束」與「壓力」，但背後的性質截然不同。一個讓人安分守己，一個逼人破局求生。搞懂這兩者的差異，看懂自己面對壓力時的真實反應。</p>
+        <a class="read-more" href="#">閱讀全文 →</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div class="article-date">六月初三<span class="year">2026</span></div>
+      <div>
+        <h3><a class="title-link" href="#">大運流年怎麼看？三分鐘搞懂運勢起伏的邏輯</a></h3>
+        <p>很多人把「大運」當成命運的判決書，其實它更像是天氣預報——告訴你什麼時候該帶傘，什麼時候可以放心出門。理解這個邏輯，你會更從容地面對每一段運勢。</p>
+        <a class="read-more" href="#">閱讀全文 →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <div class="about-grid">
+    <div class="seal">玄隱</div>
+    <div>
+      <h2>關於玄隱</h2>
+      <p>玄隱，玄曜閣主筆。多年來鑽研八字命理，相信命理不是用來預測吉凶的工具，而是一面鏡子——讓人更清楚自己的性格、選擇與課題。</p>
+      <p>在這裡分享的文字，希望能幫助每一位讀者，在看懂命盤的同時，也看懂自己。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand-mini">玄曜閣</span>
+  © 2026 玄隱．版權所有
+</footer>
+
+</body>
+</html>
